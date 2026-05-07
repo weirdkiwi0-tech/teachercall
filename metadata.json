@@ -1,0 +1,6 @@
+{
+  "name": "Teacher Call Helper",
+  "description": "교무실 밖에서 선생님을 호출하는 실시간 음성 알림 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

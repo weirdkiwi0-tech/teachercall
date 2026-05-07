@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Information about a teacher available for calling.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Teacher's full name" },
+        "room": { "type": "string", "description": "Teacher's office room number" },
+        "status": { "type": "string", "enum": ["ready", "busy"], "description": "Current status of the teacher" }
+      },
+      "required": ["name", "status"]
+    },
+    "Call": {
+      "title": "Call",
+      "description": "An active or past call from a student to a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "description": "The ID of the teacher being called" },
+        "studentInfo": { "type": "string", "description": "Information about the student (optional)" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the call was made" },
+        "message": { "type": "string", "description": "The voice message to be spoken" },
+        "status": { "type": "string", "enum": ["pending", "received"], "description": "Status of the call notification" }
+      },
+      "required": ["teacherId", "timestamp", "message", "status"]
+    }
+  },
+  "firestore": {
+    "teachers": {
+      "schema": "Teacher",
+      "description": "Collection of teachers in the school."
+    },
+    "calls": {
+      "schema": "Call",
+      "description": "Collection of student calls to teachers."
+    }
+  }
+}
